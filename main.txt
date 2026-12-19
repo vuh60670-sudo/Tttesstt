@@ -35,13 +35,16 @@ local ok, root = pcall(function() return gethui and gethui() end)
 if not (ok and root) then root = game:GetService("CoreGui") end
 local function new(c, p, par) local i = Instance.new(c) for k, v in pairs(p) do i[k] = v end i.Parent = par return i end
 local function tw(o, t, p, s) local x = TS:Create(o, TweenInfo.new(t, s or Enum.EasingStyle.Quint, Enum.EasingDirection.Out), p) x:Play() return x end
-local BLURPLE = Color3.fromRGB(88, 101, 242)
+local PEACH = Color3.fromRGB(255, 165, 175)
+local PEACH_WHITE = Color3.fromRGB(255, 232, 230)
+local LIGHT_BLUE = Color3.fromRGB(135, 206, 250)
+local BLURPLE = PEACH
 local sg = new("ScreenGui", {Name = "hzaydayDiscord", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 1e4, ZIndexBehavior = Enum.ZIndexBehavior.Sibling}, root)
 local card = new("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(380, 122), BackgroundColor3 = Color3.fromRGB(18, 18, 24), BackgroundTransparency = 0.12, ClipsDescendants = true}, sg)
 new("UICorner", {CornerRadius = UDim.new(0, 14)}, card)
 local scale = new("UIScale", {Scale = 0}, card)
 local stroke = new("UIStroke", {Thickness = 1.5, Color = Color3.new(1, 1, 1), Transparency = 0.2}, card)
-local sgrad = new("UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 154, 139)), ColorSequenceKeypoint.new(0.33, Color3.fromRGB(255, 224, 214)), ColorSequenceKeypoint.new(0.66, Color3.fromRGB(135, 206, 250)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 154, 139))})}, stroke)
+local sgrad = new("UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, PEACH), ColorSequenceKeypoint.new(0.33, PEACH_WHITE), ColorSequenceKeypoint.new(0.66, LIGHT_BLUE), ColorSequenceKeypoint.new(1, PEACH)})}, stroke)
 local shine = new("Frame", {Size = UDim2.new(0, 60, 2, 0), Position = UDim2.new(0, -80, -0.5, 0), Rotation = 20, BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.88, BorderSizePixel = 0, ZIndex = 5}, card)
 local icon = new("Frame", {Position = UDim2.fromOffset(16, 18), Size = UDim2.fromOffset(52, 52), BackgroundColor3 = BLURPLE}, card)
 new("UICorner", {CornerRadius = UDim.new(0, 14)}, icon)
@@ -79,7 +82,7 @@ local t = os.clock() - t0
 sgrad.Rotation = (t * 90) % 360
 shine.Position = UDim2.new(0, -80 + ((t * 260) % 620), -0.5, 0)
 icon.Rotation = math.sin(t * 3) * 6
-yes.BackgroundColor3 = BLURPLE:Lerp(Color3.fromRGB(120, 132, 255), (math.sin(t * 4) + 1) / 2)
+yes.BackgroundColor3 = PEACH:Lerp(LIGHT_BLUE, (math.sin(t * 4) + 1) / 2)
 task.wait()
 end
 end)
@@ -175,23 +178,22 @@ local HzaydaySettings = {
 Logo = "rbxassetid://138691340576184",
 Glow = "rbxassetid://127417757716538",
 Topo = "rbxassetid://131358528667987",
+CustomAssets = {
+"rbxassetid://97365861655577",
+"rbxassetid://90187113239672",
+"rbxassetid://71424618725038",
+"rbxassetid://114721137399910",
+},
 DevicePath = "hzayday/Device.json",
 Size = Vector2.new(960, 660),
-Accent = Color3.fromRGB(255, 154, 139),
-AccentSoft = Color3.fromRGB(255, 224, 214),
+Accent = Color3.fromRGB(255, 165, 175),
+AccentLight = Color3.fromRGB(255, 232, 230),
 AccentBlue = Color3.fromRGB(135, 206, 250),
-AccentDeep = Color3.fromRGB(82, 58, 72),
-BorderSpinSpeed = 75,
-BorderSequence = ColorSequence.new({
-ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 154, 139)),
-ColorSequenceKeypoint.new(0.33, Color3.fromRGB(255, 224, 214)),
-ColorSequenceKeypoint.new(0.66, Color3.fromRGB(135, 206, 250)),
-ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 154, 139)),
-}),
-Surface = Color3.fromRGB(17, 17, 20),
-Black = Color3.fromRGB(6, 6, 7),
-White = Color3.fromRGB(250, 250, 250),
-Muted = Color3.fromRGB(165, 165, 172),
+AccentDeep = Color3.fromRGB(68, 42, 56),
+Surface = Color3.fromRGB(20, 18, 24),
+Black = Color3.fromRGB(10, 9, 14),
+White = Color3.fromRGB(255, 246, 245),
+Muted = Color3.fromRGB(195, 188, 200),
 FrontSign = -1,
 SideSign = 1,
 NoGethui = false,
@@ -235,43 +237,74 @@ GhostY = 186,
 BadgeTilt = 29,
 BadgeSpin = 90,
 CarParts = {
-{ Name = "ModelPart1", Mesh = "rbxassetid://97365861655577" },
-{ Name = "ModelPart2", Mesh = "rbxassetid://90187113239672" },
-{ Name = "ModelPart3", Mesh = "rbxassetid://71424618725038" },
-{ Name = "ModelPart4", Mesh = "rbxassetid://114721137399910" },
+{ Name = "Carbon1", Mesh = "rbxassetid://96885118544362", Size = Vector3.new(5.1137, 1.0817, 2.0712), Position = Vector3.new(0.0452, 0.5830, -0.0000) },
+{ Name = "Cover1", Mesh = "rbxassetid://128815395666130", Size = Vector3.new(3.6145, 0.5400, 2.0300), Position = Vector3.new(0.0000, 0.3700, 0.0000) },
+{ Name = "Dash1", Mesh = "rbxassetid://111741507523362", Size = Vector3.new(0.0120, 0.0420, 1.0013), Position = Vector3.new(-0.9500, 0.8150, 0.0000) },
+{ Name = "Glass1", Mesh = "rbxassetid://116142228796539", Size = Vector3.new(3.7597, 0.6063, 1.5593), Position = Vector3.new(-0.0500, 0.7912, 0.0000) },
+{ Name = "GlossBlack1", Mesh = "rbxassetid://82937876311316", Size = Vector3.new(4.3215, 0.9579, 2.0071), Position = Vector3.new(0.3758, 0.5739, 0.0000) },
+{ Name = "Glow1", Mesh = "rbxassetid://76291700910901", Size = Vector3.new(0.7128, 0.5886, 1.8855), Position = Vector3.new(-1.9336, 0.5589, -0.0000) },
+{ Name = "Gun1", Mesh = "rbxassetid://78144924814802", Size = Vector3.new(3.6207, 0.6007, 1.9900), Position = Vector3.new(0.0000, 0.3700, 0.0000) },
+{ Name = "Light1", Mesh = "rbxassetid://94558931971558", Size = Vector3.new(0.6913, 0.5621, 1.8365), Position = Vector3.new(-1.9250, 0.5478, -0.0000) },
+{ Name = "Logo1", Mesh = "rbxassetid://85676145000940", Size = Vector3.new(0.1310, 0.0731, 0.1500), Position = Vector3.new(-2.2019, 0.6127, 0.0000) },
+{ Name = "Paint1", Mesh = "rbxassetid://72456424034231", Size = Vector3.new(1.8256, 0.7764, 2.0420), Position = Vector3.new(1.5063, 0.5218, 0.0000) },
+{ Name = "Paint2", Mesh = "rbxassetid://108194475163777", Size = Vector3.new(1.3975, 0.7281, 2.0420), Position = Vector3.new(-1.6946, 0.4548, 0.0000) },
+{ Name = "Paint3", Mesh = "rbxassetid://70715501449707", Size = Vector3.new(1.6095, 0.7205, 2.0219), Position = Vector3.new(-0.1985, 0.4863, -0.0000) },
+{ Name = "Tail1", Mesh = "rbxassetid://87090353621085", Size = Vector3.new(0.4425, 0.5206, 1.7966), Position = Vector3.new(2.2994, 0.6160, 0.0000) },
+{ Name = "TailGlow1", Mesh = "rbxassetid://97875385361027", Size = Vector3.new(0.5050, 0.5831, 1.8586), Position = Vector3.new(2.2992, 0.6162, 0.0000) },
+{ Name = "Text1", Mesh = "rbxassetid://123692243246315", Size = Vector3.new(0.0040, 0.0456, 0.1971), Position = Vector3.new(2.5040, 0.5263, -0.0015) },
+{ Name = "Tire1", Mesh = "rbxassetid://75032771680899", Size = Vector3.new(3.7600, 0.7400, 2.0080), Position = Vector3.new(0.0000, 0.3700, 0.0000) },
+{ Name = "Trim1", Mesh = "rbxassetid://104420356737513", Size = Vector3.new(4.6220, 1.0530, 2.0414), Position = Vector3.new(0.2910, 0.5235, 0.0000) },
 },
 TabTurn = 14,
 SlideTime = 1.05,
 SlideDrop = 34,
 Looks = {
-{ Prefix = "TailGlow", Color = Color3.fromRGB(255, 30, 24), Transparency = 0.8 },
-{ Prefix = "Glow", Color = Color3.fromRGB(255, 255, 255), Transparency = 0.82 },
-{ Prefix = "Tail", Color = Color3.fromRGB(255, 46, 38), Transparency = 0 },
+{ Prefix = "TailGlow", Color = Color3.fromRGB(255, 165, 175), Transparency = 0.72 },
+{ Prefix = "Glow", Color = Color3.fromRGB(135, 206, 250), Transparency = 0.76 },
+{ Prefix = "Tail", Color = Color3.fromRGB(255, 165, 175), Transparency = 0 },
 { Prefix = "Light", Color = Color3.fromRGB(255, 255, 255), Transparency = 0 },
 { Prefix = "Dash", Color = Color3.fromRGB(255, 255, 255), Transparency = 0 },
 { Prefix = "Text", Color = Color3.fromRGB(255, 255, 255), Transparency = 0 },
 },
 }
 local Hzayday = {}
-local InstanceUtility = { RgbGradients = setmetatable({}, { __mode = "k" }) }
-InstanceUtility.AttachRgbGradient = function(Stroke: UIStroke, Transparency: NumberSequence?)
+local InstanceUtility = {}
+local RGB_COLOR_SEQ = ColorSequence.new({
+ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 165, 175)),
+ColorSequenceKeypoint.new(0.33, Color3.fromRGB(255, 232, 230)),
+ColorSequenceKeypoint.new(0.66, Color3.fromRGB(135, 206, 250)),
+ColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 165, 175)),
+})
+local RGBGradients = setmetatable({}, { __mode = "k" })
+InstanceUtility.AddRGBBorder = function(Parent: Instance, Thickness: number?, Transparency: number?)
+local Stroke = Parent:FindFirstChildOfClass("UIStroke")
+if not Stroke then
+Stroke = Instance.new("UIStroke")
+Stroke.Name = "RGBStroke"
 Stroke.Color = Color3.new(1, 1, 1)
-local Grad = InstanceUtility.Create("UIGradient", {
-Color = HzaydaySettings.BorderSequence,
-Transparency = Transparency or NumberSequence.new(0),
-}, Stroke)
-InstanceUtility.RgbGradients[Grad] = true
-return Grad
+Stroke.Thickness = Thickness or 1.5
+Stroke.Transparency = Transparency or 0.1
+Stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+Stroke.Parent = Parent
+else
+Stroke.Color = Color3.new(1, 1, 1)
+if Thickness then Stroke.Thickness = Thickness end
+if Transparency then Stroke.Transparency = Transparency end
+Stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 end
-InstanceUtility.AddRgbStroke = function(Parent: Instance, Thickness: number?, Transparency: number?, ApplyStrokeMode: Enum.ApplyStrokeMode?, GradTransparency: NumberSequence?)
-local Stroke = InstanceUtility.Create("UIStroke", {
-Color = Color3.new(1, 1, 1),
-Thickness = Thickness or 1.5,
-Transparency = Transparency or 0,
-ApplyStrokeMode = ApplyStrokeMode or Enum.ApplyStrokeMode.Border,
-}, Parent)
-InstanceUtility.AttachRgbGradient(Stroke, GradTransparency)
-return Stroke
+local Grad = Stroke:FindFirstChildOfClass("UIGradient")
+if not Grad then
+Grad = Instance.new("UIGradient")
+Grad.Name = "RGBGradient"
+Grad.Color = RGB_COLOR_SEQ
+Grad.Rotation = 0
+Grad.Parent = Stroke
+else
+Grad.Color = RGB_COLOR_SEQ
+Grad.Transparency = NumberSequence.new(0)
+end
+RGBGradients[Grad] = true
+return Stroke, Grad
 end
 local CardUtility = {}
 local CarUtility = {}
@@ -360,7 +393,7 @@ ColorSequenceKeypoint.new(0.8, HzaydaySettings.Surface),
 ColorSequenceKeypoint.new(1, HzaydaySettings.Surface),
 }),
 }, Card)
-local Stroke = InstanceUtility.AddRgbStroke(Card, 1.5, 0.15, Enum.ApplyStrokeMode.Border)
+local Stroke = InstanceUtility.AddRGBBorder(Card, 1.6, 0.08)
 Card.MouseEnter:Connect(function()
 InstanceUtility.Tween(Stroke, 0.25, { Thickness = 2.4 })
 end)
@@ -377,7 +410,7 @@ BackgroundColor3 = HzaydaySettings.Accent,
 BackgroundTransparency = 0.82,
 }, Card)
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 16) }, Tile)
-InstanceUtility.AddRgbStroke(Tile, 1.3, 0.25, Enum.ApplyStrokeMode.Border)
+InstanceUtility.AddRGBBorder(Tile, 1.3, 0.15)
 InstanceUtility.Icon(Tile, Icon, 26, UDim2.fromOffset(12, 12), HzaydaySettings.White)
 return Tile
 end
@@ -411,14 +444,9 @@ return InsertService:CreateMeshPartAsync(Info.Mesh, Enum.CollisionFidelity.Box, 
 end)
 if not ok then return end
 Part.Name = Info.Name
-if Info.Size then
 Part.Size = Info.Size
-end
-Part.CFrame = CFrame.new(Info.Position or Vector3.new(0, 0, 0))
-Part.Anchored = true
-Part.CastShadow = false
-Part.Color = HzaydaySettings.AccentSoft
-Part.Material = Enum.Material.SmoothPlastic
+Part.CFrame = CFrame.new(Info.Position)
+CarUtility.Paint(Part)
 Part.Parent = Model
 if string.sub(Info.Name, 1, 4) ~= "Logo" then return end
 CarUtility.AddBadge(Model, Info)
@@ -570,7 +598,7 @@ Position = UDim2.fromOffset(46, 238),
 BackgroundColor3 = HzaydaySettings.Accent,
 BorderSizePixel = 0,
 }, Page)
-InstanceUtility.Text(Page, '<font color="#FF9A8B">BEST</font>  ROBLOX SCRIPT IN  <font color="#87CEFA">2026</font>', 15, Fonts.Bold, HzaydaySettings.AccentSoft, UDim2.fromOffset(110, 230))
+InstanceUtility.Text(Page, '<font color="#FFA5AF">BEST</font>  ROBLOX SCRIPT IN  <font color="#87CEFA">2026</font>', 15, Fonts.Bold, Color3.fromRGB(205, 205, 210), UDim2.fromOffset(110, 230))
 InstanceUtility.Text(Page, "Q U I C K   T A B S", 11, Fonts.Bold, HzaydaySettings.Muted, UDim2.fromOffset(44, 494))
 Window.Quick = InstanceUtility.Create("ScrollingFrame", {
 BackgroundTransparency = 1,
@@ -598,7 +626,7 @@ ClipsDescendants = true,
 Visible = false,
 }, Page)
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 30) }, Banner)
-InstanceUtility.AddRgbStroke(Banner, 1.5, 0.1, Enum.ApplyStrokeMode.Border)
+local Stroke = InstanceUtility.AddRGBBorder(Banner, 1.8, 0.08)
 local Glyph = InstanceUtility.Text(Banner, "H", 300, Fonts.Heavy, HzaydaySettings.Accent, UDim2.fromOffset(640, -70))
 Glyph.TextTransparency = 0.86
 InstanceUtility.Text(Banner, "B L O X   F R U I T S", 12, Fonts.Bold, HzaydaySettings.Accent, UDim2.fromOffset(34, 30))
@@ -678,7 +706,7 @@ Text = "",
 LayoutOrder = Order,
 }, Window.Results)
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 16) }, Result)
-InstanceUtility.AddRgbStroke(Result, 1.2, 0.25, Enum.ApplyStrokeMode.Border)
+InstanceUtility.AddRGBBorder(Result, 1.3, 0.2)
 InstanceUtility.Text(Result, Title and Title.Text or "", 16, HzaydaySettings.Fonts.Bold, HzaydaySettings.White, UDim2.fromOffset(20, 10))
 InstanceUtility.Text(Result, SearchUtility.GetPath(Entry.Holder), 12, HzaydaySettings.Fonts.Medium, HzaydaySettings.Accent, UDim2.fromOffset(20, 33))
 InstanceUtility.Icon(Result, "chevron-right", 18, UDim2.new(1, -40, 0.5, -9), HzaydaySettings.Accent)
@@ -721,7 +749,7 @@ ClearTextOnFocus = false,
 }, Page)
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(1, 0) }, Window.SearchBox)
 InstanceUtility.Create("UIPadding", { PaddingLeft = UDim.new(0, 46), PaddingRight = UDim.new(0, 18) }, Window.SearchBox)
-InstanceUtility.AddRgbStroke(Window.SearchBox, 1.4, 0.2, Enum.ApplyStrokeMode.Border)
+InstanceUtility.AddRGBBorder(Window.SearchBox, 1.5, 0.12)
 InstanceUtility.Icon(Window.SearchBox, "eye", 18, UDim2.new(0, -30, 0.5, -9), HzaydaySettings.Accent)
 Window.Results = InstanceUtility.Create("ScrollingFrame", {
 BackgroundTransparency = 1,
@@ -762,7 +790,7 @@ end
 PageUtility.AddInfo = function(Parent: Instance, y: number, Icon: string, Label: string, Value: string)
 local Card = CardUtility.Create(Parent, UDim2.fromOffset(362, 90), UDim2.fromOffset(558, y))
 CardUtility.Tile(Card, Icon, UDim2.fromOffset(18, 20))
-InstanceUtility.Text(Card, Label, 11, HzaydaySettings.Fonts.Bold, HzaydaySettings.Accent, UDim2.fromOffset(86, 22))
+InstanceUtility.Text(Card, Label, 11, HzaydaySettings.Fonts.Bold, HzaydaySettings.AccentBlue, UDim2.fromOffset(86, 22))
 InstanceUtility.Text(Card, Value, 18, HzaydaySettings.Fonts.Bold, HzaydaySettings.White, UDim2.fromOffset(86, 42))
 return Card
 end
@@ -815,7 +843,7 @@ end)
 InstanceUtility.Text(Page, Config.About or "", 15, Fonts.Medium, Color3.fromRGB(170, 170, 178), UDim2.fromOffset(562, 226))
 local Card = CardUtility.Create(Page, UDim2.fromOffset(362, 128), UDim2.fromOffset(558, 270))
 CardUtility.Tile(Card, "crown", UDim2.fromOffset(18, 20))
-InstanceUtility.Text(Card, "S U B S C R I P T I O N", 11, Fonts.Bold, HzaydaySettings.Accent, UDim2.fromOffset(86, 20))
+InstanceUtility.Text(Card, "S U B S C R I P T I O N", 11, Fonts.Bold, HzaydaySettings.AccentBlue, UDim2.fromOffset(86, 20))
 InstanceUtility.Text(Card, Subscription.Plan or "Premium Script", 21, Fonts.Bold, HzaydaySettings.White, UDim2.fromOffset(86, 40))
 InstanceUtility.Text(Card, Subscription.DurationText or "Thời hạn: ?", 13, Fonts.Medium, Color3.fromRGB(175, 175, 182), UDim2.fromOffset(20, 84))
 local Date = InstanceUtility.Text(Card, Subscription.DateText or "", 13, Fonts.Bold, Color3.fromRGB(225, 225, 230), UDim2.new(1, -20, 0, 84))
@@ -880,7 +908,7 @@ LayoutOrder = Tab.SectionCount,
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 22) }, Card)
 InstanceUtility.Create("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }, Card)
 InstanceUtility.Create("UIPadding", { PaddingBottom = UDim.new(0, 10) }, Card)
-local Stroke = InstanceUtility.AddRgbStroke(Card, 1.4, 0.15, Enum.ApplyStrokeMode.Border)
+local Stroke = InstanceUtility.AddRGBBorder(Card, 1.5, 0.12)
 local Head = InstanceUtility.Create("Frame", {
 Size = UDim2.new(1, 0, 0, 80),
 BackgroundTransparency = 1,
@@ -926,7 +954,7 @@ AutoButtonColor = false,
 Text = "",
 }, Tab.Container)
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 20) }, Row)
-InstanceUtility.Create("UIStroke", { Color = Color3.new(1, 1, 1), Transparency = Tab.Compact and 1 or 0.9, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, Row)
+InstanceUtility.AddRGBBorder(Row, 1, Tab.Compact and 0.72 or 0.25)
 InstanceUtility.Text(Row, Name, Tab.Compact and 15 or 17, Tab.Compact and HzaydaySettings.Fonts.Medium or HzaydaySettings.Fonts.Bold, HzaydaySettings.White, UDim2.fromOffset(22, y)).Name = "Title"
 if Desc then
 InstanceUtility.Text(Row, Desc, 12, HzaydaySettings.Fonts.Medium, Color3.fromRGB(130, 130, 138), UDim2.fromOffset(22, y + 21))
@@ -1237,7 +1265,7 @@ ClipsDescendants = true,
 }, Row)
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 10) }, Box)
 InstanceUtility.Create("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, Box)
-local Stroke = InstanceUtility.AddRgbStroke(Box, 1.2, 0.55, Enum.ApplyStrokeMode.Border)
+local Stroke = InstanceUtility.AddRGBBorder(Box, 1.2, 0.35)
 Input.Set = function(Value: string)
 Input.Value = Value
 Box.Text = Value
@@ -1249,10 +1277,10 @@ Input.SetPlaceholder = function(Text: string)
 Box.PlaceholderText = Text
 end
 Box.Focused:Connect(function()
-InstanceUtility.Tween(Stroke, 0.2, { Transparency = 0.05 })
+InstanceUtility.Tween(Stroke, 0.2, { Transparency = 0.02 })
 end)
 Box.FocusLost:Connect(function(enterPressed: boolean)
-InstanceUtility.Tween(Stroke, 0.2, { Transparency = 0.55 })
+InstanceUtility.Tween(Stroke, 0.2, { Transparency = 0.35 })
 if Config.Numeric and not tonumber(Box.Text) then
 Box.Text = Input.Value
 return
@@ -1589,7 +1617,7 @@ BackgroundColor3 = HzaydaySettings.Surface,
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 26) }, Card)
 InstanceUtility.Create("UIListLayout", { Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder }, Card)
 InstanceUtility.Create("UIPadding", { PaddingLeft = UDim.new(0, 28), PaddingRight = UDim.new(0, 28), PaddingTop = UDim.new(0, 26), PaddingBottom = UDim.new(0, 24) }, Card)
-local Stroke = InstanceUtility.AddRgbStroke(Card, 1.8, 0.05, Enum.ApplyStrokeMode.Border)
+local Stroke = InstanceUtility.AddRGBBorder(Card, 1.8, 0.06)
 local title = Config.Title or "HZAYDAY"
 InstanceUtility.Text(Card, if string.find(title, "[\128-\255]") then title else string.upper(title), 22, Fonts.Heavy, HzaydaySettings.White, UDim2.new())
 local Content = InstanceUtility.Text(Card, Config.Content or "", 15, Fonts.Medium, HzaydaySettings.Muted, UDim2.new())
@@ -1651,7 +1679,7 @@ Position = UDim2.fromScale(1.3, 0),
 BackgroundColor3 = HzaydaySettings.Surface,
 }, Slot)
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 20) }, Card)
-local Stroke = InstanceUtility.AddRgbStroke(Card, 1.6, 0.08, Enum.ApplyStrokeMode.Border)
+local Stroke = InstanceUtility.AddRGBBorder(Card, 1.6, 0.06)
 InstanceUtility.Text(Card, string.upper(Config.Title or "HZAYDAY"), 16, HzaydaySettings.Fonts.Heavy, HzaydaySettings.White, UDim2.fromOffset(20, 16))
 local Content = InstanceUtility.Text(Card, Config.Content or "", 13, HzaydaySettings.Fonts.Medium, HzaydaySettings.Muted, UDim2.fromOffset(20, 40))
 Content.AutomaticSize = Enum.AutomaticSize.None
@@ -1740,7 +1768,7 @@ Image = "",
 ZIndex = 10,
 }, Window.Gui)
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(1, 0) }, Button)
-Window.ToggleStroke = InstanceUtility.AddRgbStroke(Button, 2.2, 0.1, Enum.ApplyStrokeMode.Border)
+Window.ToggleStroke = InstanceUtility.AddRGBBorder(Button, 2.2, 0.05)
 InstanceUtility.Create("ImageLabel", {
 AnchorPoint = Vector2.new(0.5, 0.5),
 Position = UDim2.fromScale(0.5, 0.5),
@@ -1818,7 +1846,7 @@ Size = UDim2.fromOffset(0, 52),
 AutomaticSize = Enum.AutomaticSize.X,
 }, Top)
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(1, 0) }, Nav)
-InstanceUtility.AddRgbStroke(Nav, 1.2, 0.35, Enum.ApplyStrokeMode.Border)
+InstanceUtility.AddRGBBorder(Nav, 1.4, 0.18)
 InstanceUtility.Create("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, Nav)
 Window.NavPill = InstanceUtility.Create("Frame", {
 Size = UDim2.fromOffset(0, 40),
@@ -1877,7 +1905,7 @@ AnchorPoint = Vector2.new(0.5, 0.5),
 Position = UDim2.fromOffset(480, 380),
 Size = UDim2.fromOffset(1100, 620),
 Image = HzaydaySettings.Glow,
-ImageColor3 = HzaydaySettings.AccentBlue,
+ImageColor3 = Color3.fromRGB(255, 165, 175),
 ImageTransparency = 0.35,
 ZIndex = 1,
 }, Main)
@@ -1888,7 +1916,7 @@ Position = UDim2.fromOffset(0, HzaydaySettings.GhostY),
 FontFace = HzaydaySettings.Fonts.Heavy,
 Text = "HZAYDAY",
 TextSize = 96,
-TextColor3 = HzaydaySettings.AccentSoft,
+TextColor3 = Color3.fromRGB(255, 210, 215),
 TextTransparency = 0.74,
 ZIndex = 2,
 }, Main)
@@ -2124,7 +2152,7 @@ BackgroundColor3 = HzaydaySettings.Black,
 ClipsDescendants = true,
 }, Window.Gui)
 InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 56) }, Window.Main)
-InstanceUtility.AddRgbStroke(Window.Main, 2.2, 0.1, Enum.ApplyStrokeMode.Border)
+InstanceUtility.AddRGBBorder(Window.Main, 2.4, 0.05)
 Window.Scale = InstanceUtility.Create("UIScale", { Scale = HzaydaySettings.Scale }, Window.Main)
 WindowUtility.Fit(Window)
 table.insert(Window.Connections, workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
@@ -2134,7 +2162,7 @@ Window.Topo = InstanceUtility.Create("ImageLabel", {
 Size = UDim2.fromScale(1, 1),
 BackgroundTransparency = 1,
 Image = HzaydaySettings.Topo,
-ImageColor3 = HzaydaySettings.Accent,
+ImageColor3 = Color3.fromRGB(145, 210, 255),
 ImageTransparency = 1,
 ScaleType = Enum.ScaleType.Crop,
 }, Window.Main)
@@ -2149,14 +2177,15 @@ Window.Lite = device == "Weak"
 Window.Banner.Visible = Window.Lite
 IntroUtility.Prepare(Window)
 task.defer(DeviceUtility.Ask, Window, Config, device)
+local rgbAngle = 0
 Window.Step = RunService.Heartbeat:Connect(function(dt: number)
 CameraUtility.Step(Window, dt)
-local rot = (os.clock() * HzaydaySettings.BorderSpinSpeed) % 360
-for Grad in pairs(InstanceUtility.RgbGradients) do
-if Grad.Parent then
-Grad.Rotation = rot
+rgbAngle = (rgbAngle + dt * 95) % 360
+for Grad in pairs(RGBGradients) do
+if Grad and Grad.Parent then
+Grad.Rotation = rgbAngle
 else
-InstanceUtility.RgbGradients[Grad] = nil
+RGBGradients[Grad] = nil
 end
 end
 end)
@@ -2400,10 +2429,10 @@ local Win = hzaydayEnsureWindow()
 local Gui = Win.Gui
 local Settings = Win.Settings or {}
 local C = {
-bg = Settings.Surface or Color3.fromRGB(17, 17, 20),
-clay = Settings.Accent or Color3.fromRGB(255, 154, 139),
-text = Settings.White or Color3.fromRGB(250, 250, 250),
-stroke = Settings.AccentBlue or Color3.fromRGB(135, 206, 250),
+bg = Settings.Surface or Color3.fromRGB(20, 18, 24),
+clay = Settings.Accent or Color3.fromRGB(255, 165, 175),
+text = Settings.White or Color3.fromRGB(255, 246, 245),
+stroke = Settings.AccentDeep or Color3.fromRGB(68, 42, 56),
 }
 local function notify(title, content, _color)
 if not S.Notify then return end
@@ -3308,7 +3337,7 @@ end)
 task.spawn(function() while R.alive do pcall(R.tick) task.wait(1) end end)
 end
 return R
-end)({gui=Gui,notice=function(msg) notify("Auto Reconnect", msg, C.clay) end,addToggle=function(enabled,changed) S.X_AutoReconnect=enabled T:toggle("Auto reconnect","X_AutoReconnect",function() changed(S.X_AutoReconnect) end,"Retries five times after a connection loss or timeout, with increasing delays. May return to the lobby. Needs Roblox and the executor to stay running. Use Reload after teleports to restart the hub.") end})
+end)({gui=Gui,notice=function(msg) notify("Auto Reconnect", msg, C.clay) end,addToggle=function(enabled,changed) S.X_AutoReconnect=enabled T:toggle("Auto reconnect\u{200B}\u{200B}","X_AutoReconnect",function() changed(S.X_AutoReconnect) end,"Retries five times after a connection loss or timeout, with increasing delays. May return to the lobby. Needs Roblox and the executor to stay running. Use Reload after teleports to restart the hub.") end})
 end
 ​T:toggle("Live panel", "Panel", save, "Small draggable panel: mode, power, wave, gems, spending, egg and claim counts.")
 T:toggle("Anti-AFK", "AntiAFK", save, "Stops Roblox kicking you for idling.")
@@ -3377,12 +3406,18 @@ end
 ​----------------------------------------------------------------- live panel
 local panel = inst("Frame", {Size = UDim2.fromOffset(0, 0), AutomaticSize = Enum.AutomaticSize.XY, Position = UDim2.new(0, 16, 0.5, -60), BackgroundColor3 = C.bg, BackgroundTransparency = 0.15, BorderSizePixel = 0, Active = true}, Gui)
 inst("UICorner", {CornerRadius = UDim.new(0, 12)}, panel)
-local panelStroke = inst("UIStroke", {Color = Color3.new(1, 1, 1), Thickness = 1.6, Transparency = 0.1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, panel)
-local panelGrad = inst("UIGradient", {Color = Settings.BorderSequence or ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 154, 139)), ColorSequenceKeypoint.new(0.33, Color3.fromRGB(255, 224, 214)), ColorSequenceKeypoint.new(0.66, Color3.fromRGB(135, 206, 250)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 154, 139))})}, panelStroke)
-conn(RunS.Heartbeat, function()
-if panelGrad.Parent then
-panelGrad.Rotation = (os.clock() * (Settings.BorderSpinSpeed or 75)) % 360
-end
+local panelStroke = inst("UIStroke", {Color = Color3.new(1, 1, 1), Thickness = 1.6, Transparency = 0.08, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, panel)
+local panelGrad = inst("UIGradient", {Color = ColorSequence.new({
+ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 165, 175)),
+ColorSequenceKeypoint.new(0.33, Color3.fromRGB(255, 232, 230)),
+ColorSequenceKeypoint.new(0.66, Color3.fromRGB(135, 206, 250)),
+ColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 165, 175)),
+}), Rotation = 0}, panelStroke)
+local panelAngle = 0
+conn(RunS.Heartbeat, function(dt)
+if not panel.Parent then return end
+panelAngle = (panelAngle + dt * 95) % 360
+panelGrad.Rotation = panelAngle
 end)
 inst("UIPadding", {PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8), PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12)}, panel)
 local pl = inst("TextLabel", {Size = UDim2.fromOffset(250, 0), AutomaticSize = Enum.AutomaticSize.XY, BackgroundTransparency = 1, TextColor3 = C.text, RichText = true,
