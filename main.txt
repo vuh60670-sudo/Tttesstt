@@ -87,7 +87,7 @@ end
 RightShift = show/hide menu · F6 = pause everything
 Mode queue (story, raid, boss rush, elemental rush, world boss, guild boss, secret boss, arena, dungeon),
 auto summon with gem protection, best team, levels, awakening, gear, crests, pets, ramen, guild, tavern, rewards, Extras. ]]
-​if game.GameId ~= 10774764208 then return end -- Anime Pixel Legends only
+if game.GameId ~= 10774764208 then return end -- Anime Pixel Legends only
 if not game:IsLoaded() then game.Loaded:Wait() end
 local G = getgenv and getgenv() or _G
 if G.HZAYDAY_APL and G.HZAYDAY_APL.Unload then pcall(G.HZAYDAY_APL.Unload) end
@@ -95,7 +95,7 @@ local H = {conns = {}, insts = {}, alive = true, paused = false, queued = false,
 G.HZAYDAY_APL = H
 print("[HZAYDAY HUB] by hzayday · always free & keyless · rscripts.net/@hzayday | Release stz-6e7dae4d513f095d | Author stz-auth-v1")
 function H.Unload() H.alive = false for _, c in ipairs(H.conns) do pcall(c.Disconnect, c) end for _, i in ipairs(H.insts) do pcall(i.Destroy, i) end end -- replaced once fully loaded
-​local Players = game:GetService("Players")
+local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
 local TS = game:GetService("TweenService")
 local Http = game:GetService("HttpService")
@@ -106,10 +106,10 @@ while not Players.LocalPlayer do task.wait() end
 local LP = Players.LocalPlayer
 local okHui, HUI = pcall(function() return gethui and gethui() end)
 if not (okHui and HUI) then HUI = game:GetService("CoreGui") end
-​local function conn(sig, f) local c = sig:Connect(function(...) pcall(f, ...) end) H.conns[#H.conns + 1] = c return c end
+local function conn(sig, f) local c = sig:Connect(function(...) pcall(f, ...) end) H.conns[#H.conns + 1] = c return c end
 local function inst(cls, p, parent) local i = Instance.new(cls) for k, v in pairs(p or {}) do i[k] = v end if parent then i.Parent = parent end return i end
 local function loop(dt, f) task.spawn(function() while H.alive do if not H.paused then pcall(f) end task.wait(type(dt) == "function" and dt() or dt) end end) end
-​----------------------------------------------------------------- settings (auto-saved)
+----------------------------------------------------------------- settings (auto-saved)
 local S = {
 -- play
 AutoSpecials = false, SpeedPick = "Fastest unlocked", WaveReset = 0, LowFx = false, GearAb = false,
@@ -160,7 +160,7 @@ while not res do if os.clock() - t0 > 10 then return nil end task.wait() end
 if not res[1] then return nil end
 return table.unpack(res, 2, res.n)
 end
-​local HzaydayLib = (function()
+local HzaydayLib = (function()
 local Players: Players = game:GetService("Players")
 local TweenService: TweenService = game:GetService("TweenService")
 local RunService: RunService = game:GetService("RunService")
@@ -2217,7 +2217,7 @@ return Window
 end
 return Hzayday
 end)()
-​local HzaydayWindow
+local HzaydayWindow
 local HzaydayTabs = {}
 local HzaydayTabOrder = {
 "Play", "Bosses", "Summon", "Heroes", "Gear",
@@ -2235,7 +2235,7 @@ Rewards = "tag",
 Extras = "settings",
 Theme = "sliders-horizontal",
 }
-​local function hzaydayEnsureWindow()
+local function hzaydayEnsureWindow()
 if HzaydayWindow then return HzaydayWindow end
 HzaydayWindow = HzaydayLib.CreateWindow({
 Title = "HZAYDAY HUB",
@@ -2253,7 +2253,7 @@ Status = "ACTIVE",
 })
 return HzaydayWindow
 end
-​local function hzaydayWrapTab(tabName)
+local function hzaydayWrapTab(tabName)
 if HzaydayTabs[tabName] then return HzaydayTabs[tabName] end
 local win = hzaydayEnsureWindow()
 local tab = win:AddTab({
@@ -2389,10 +2389,10 @@ end
 HzaydayTabs[tabName] = wrapper
 return wrapper
 end
-​local UI = {
+local UI = {
 tab = hzaydayWrapTab,
 }
-​local function HubBody() -- hzayday gui adapter (all tabs & features preserved)
+local function HubBody() -- hzayday gui adapter (all tabs & features preserved)
 local Win = hzaydayEnsureWindow()
 local Gui = Win.Gui
 local Settings = Win.Settings or {}
@@ -2412,7 +2412,7 @@ Time = 4,
 })
 end)
 end
-​----------------------------------------------------------------- game access
+----------------------------------------------------------------- game access
 local R = RS:WaitForChild("Remotes", 30)
 local function call(name, ...) -- the game's own request, same arguments its menus send
 if name:find("Admin") then return nil end -- never touch the admin remotes
@@ -2430,7 +2430,7 @@ local GM = {}
 for _, n in ipairs({"Story", "Defs", "Raid", "BossRush", "ElemRush", "WorldBoss", "Tavern", "Ramen", "Pets", "Meta", "Guild", "TokenShop", "SkillTree", "Balance", "Crests", "Equip", "Arena"}) do GM[n] = mod("Shared", n) end
 GM.BannerUI = mod("Client", "BannerUI")
 local function now() return math.floor(workspace:GetServerTimeNow()) end
-​-- the whole save arrives in one "Data" event; the game's own copy is read once at load
+-- the whole save arrives in one "Data" event; the game's own copy is read once at load
 local D = {}
 do
 local UIm = mod("Client", "UI")
@@ -2445,7 +2445,7 @@ local function char(k) return GM.Defs and GM.Defs.Chars and GM.Defs.Chars[k] end
 local function rarity(k) local c = char(k) return c and c.rarity or 0 end
 local function power() return LP:GetAttribute("Power") or 0 end
 local function nameOf(k) local c = char(k) return c and c.name or tostring(k) end
-​----------------------------------------------------------------- session log (every spend is counted)
+----------------------------------------------------------------- session log (every spend is counted)
 local SES = {gems0 = nil, spent = 0, summons = 0, revives = 0, losses = 0, restUntil = 0, log = {}}
 local function note(t) table.insert(SES.log, 1, os.date("%H:%M ") .. t) if #SES.log > 8 then table.remove(SES.log) end end
 local function canSpend(cost) -- gem reserve + the shared cap for every auto-spender
@@ -2453,7 +2453,7 @@ if (D.gems or 0) - cost < S.GemReserve then return false end
 if S.GemCap > 0 and SES.spent + cost > S.GemCap then return false end
 return true
 end
-​----------------------------------------------------------------- battle state
+----------------------------------------------------------------- battle state
 local B = {mode = "infinite", st = nil, since = os.clock(), rushBosses = 0, busy = false, last = {}}
 local MODE_KEYS = {"story", "raid", "gboss", "erush", "duel", "rush", "dg", "arena", "wb", "sb", "secret"}
 local function modeOf(p)
@@ -2479,7 +2479,7 @@ if h then task.spawn(pcall, h, p) end
 end) end
 end
 local function idle() return B.mode == "infinite" and not B.busy end
-​----------------------------------------------------------------- game settings the hub can switch (same as the game's settings menu)
+----------------------------------------------------------------- game settings the hub can switch (same as the game's settings menu)
 local function opt(key, val) fire("Setting", "opt", {key, val}) if type(D.opts) == "table" then D.opts[key] = val end end
 local function speedOptions()
 local mx = tonumber(M(GM.Defs, "MaxSpeed", D)) or 1
@@ -2492,13 +2492,13 @@ local want = S.SpeedPick == "Fastest unlocked" and mx or (tonumber(S.SpeedPick:m
 want = math.clamp(want, 1, mx) -- never above what the account has unlocked
 if D.speed ~= want then fire("Setting", "speed", want) end
 end
-​----------------------------------------------------------------- mode queue
+----------------------------------------------------------------- mode queue
 local Q = {} -- name -> {ready = fn, start = fn}
 local qNext = {} -- name -> earliest retry time after a refusal
 local function refuse(n, secs) qNext[n] = os.clock() + (secs or 60) end
 local function storyDiffOptions() local t = {"Auto"} for _, d in ipairs(GM.Story and GM.Story.Diffs or {}) do t[#t + 1] = d.name end return t end
 local function diffIndex(name, list) for i, d in ipairs(list or {}) do if d.name == name then return i end end return 1 end
-​Q.Story = {
+Q.Story = {
 on = function() return S.Story ~= "Off" end,
 ready = function()
 if os.clock() < SES.restUntil then return false end
@@ -2635,7 +2635,7 @@ refuse(n, n == "WorldBoss" and 30 or 180) -- refused: try the next mode, come ba
 end
 end
 end)
-​-- results and choices inside modes
+-- results and choices inside modes
 handlers.rushwin = function() -- a boss down: keep going or bank the pile
 B.rushBosses = B.rushBosses + 1
 task.wait(1.2)
@@ -2677,7 +2677,7 @@ if rec > 0 and power() < rec then note("Secret boss skipped: power too low") ret
 end
 task.wait(1) if ok(call("Secret", "fight")) then note("Fighting the secret boss") end
 end
-​----------------------------------------------------------------- summoning (gems only: paid summons are never touched)
+----------------------------------------------------------------- summoning (gems only: paid summons are never touched)
 local function bannerOptions()
 local t = {"Standard"}
 local t0 = now()
@@ -2728,7 +2728,7 @@ if S.StopMythic and rarity(k) >= 4 then S.Summon = false save() note("Stopped: n
 end
 end
 end)
-​----------------------------------------------------------------- heroes
+----------------------------------------------------------------- heroes
 local function heroPower(k)
 local lv = tonumber(D.lv and D.lv[k]) or 1
 local evo = D.evo and D.evo[k] == true
@@ -2840,7 +2840,7 @@ end
 end
 end
 end)
-​----------------------------------------------------------------- gear + crests
+----------------------------------------------------------------- gear + crests
 local function gearList()
 local t = {}
 for id, g in pairs(D.gear or {}) do if type(g) == "table" then t[#t + 1] = {id = id, g = g, r = tonumber(g.r) or 1, l = tonumber(g.l) or 0, worn = M(GM.Meta, "Wearer", D, id)} end end
@@ -2893,7 +2893,7 @@ if r < S.CrestRarity then if ok(call("Crest", "auto", {k, S.CrestRarity})) then 
 end
 end
 end)
-​----------------------------------------------------------------- pets
+----------------------------------------------------------------- pets
 loop(6, function()
 if not D.owned then return end
 if S.Hatch and (D.petEggs or 0) > S.EggKeep then
@@ -2932,7 +2932,7 @@ end
 if #sell > 0 and ok(call("Pet", "sellmany", sell)) then note("Sold " .. #sell .. " spare pets") end
 end
 end)
-​----------------------------------------------------------------- ramen
+----------------------------------------------------------------- ramen
 local function mealOptions() local t = {} for _, m in ipairs(GM.Ramen and GM.Ramen.Meals or {}) do t[#t + 1] = m.name end if #t == 0 then t[1] = "(none yet)" end return t end
 local function mealId() for _, m in ipairs(GM.Ramen and GM.Ramen.Meals or {}) do if m.name == S.Meal then return m.id end end end
 loop(10, function()
@@ -2948,7 +2948,7 @@ if S.Eat and have > 0 and not M(GM.Ramen, "Meal", D, now()) then
 if ok(call("Ramen", "eat", id, false)) then note("Ate " .. S.Meal) end
 end
 end)
-​----------------------------------------------------------------- guild + tavern
+----------------------------------------------------------------- guild + tavern
 local function inGuild() return type(D.guild) == "string" and D.guild ~= "" end
 local function csv(s) local t = {} for w in (s .. ","):gmatch("%s*([^,]-)%s*,") do if w ~= "" then t[w] = true end end return t end
 local guildDay = -1
@@ -3017,7 +3017,7 @@ end
 end
 end
 end)
-​----------------------------------------------------------------- rewards
+----------------------------------------------------------------- rewards
 local codesDone = {}
 loop(45, function()
 if not D.owned then return end
@@ -3046,7 +3046,7 @@ end
 if S.Gifts then for _, gt in ipairs(type(D.giftTokens) == "table" and D.giftTokens or {}) do if type(gt) == "table" and gt.key then call("Gift", "voucher", gt.key) end end end
 if S.Tutorial and (tonumber(D.tut) or 2) < 2 then call("Tutorial", "done") end
 end)
-​----------------------------------------------------------------- the game's own switches, kept in sync with the hub
+----------------------------------------------------------------- the game's own switches, kept in sync with the hub
 local wrSet = false
 loop(5, function()
 if not D.opts then return end
@@ -3059,7 +3059,7 @@ if S.SkipAnim and D.opts.skipSummon ~= true then opt("skipSummon", true) end
 if S.SecretFight and D.opts.sbAuto ~= true and not S.SecretPower then opt("sbAuto", true) end
 if S.Rush and S.RushBank == 0 and D.opts.rushAuto ~= true then opt("rushAuto", true) end
 end)
-​----------------------------------------------------------------- menu
+----------------------------------------------------------------- menu
 local hop
 local T = UI.tab("Play")
 T:section("Battle")
@@ -3084,7 +3084,7 @@ T:slider("Rest for (minutes)", "RestMins", 1, 60, 1, save)
 T:toggle("Use revive tokens", "Revive", save, "Only when a revive is offered.")
 T:slider("Keep revive tokens", "ReviveKeep", 0, 50, 1, save)
 T:slider("Revives per session", "ReviveMax", 1, 50, 1, save)
-​T = UI.tab("Bosses")
+T = UI.tab("Bosses")
 T:section("Raid")
 T:toggle("Auto solo raid", "Raid", save, "Needs the mode queue on.")
 T:choice("Boss", "RaidBoss", (function() local t = {"First unlocked"} for _, k in ipairs(GM.Raid and GM.Raid.List or {}) do t[#t + 1] = k end return t end)(), save)
@@ -3106,7 +3106,7 @@ T:toggle("Auto arena", "Arena", save, "Fights the weakest opponent offered.")
 T:slider("Max opponent power (% of yours)", "ArenaMax", 50, 200, 5, save)
 T:toggle("Auto dungeon (solo)", "Dungeon", save, "Starts a solo run and takes the best floor reward.")
 T:slider("Dungeon difficulty", "DungeonDiff", 1, 5, 1, save)
-​T = UI.tab("Summon")
+T = UI.tab("Summon")
 T:section("Auto summon")
 T:toggle("Auto summon", "Summon", save, "Gems only. Paid summons are never used.")
 T:choice("Banner", "Banner", bannerOptions(), save)
@@ -3121,7 +3121,7 @@ T:toggle("Auto free summon", "FreeSummon", save)
 T:toggle("Skip summon animation", "SkipAnim", save)
 T:slider("Gem cap for all auto-spenders (0 = none)", "GemCap", 0, 5000000, 5000, save, "Summons, awakening and guild donations all count towards it.")
 local luckLabel = T:label("…")
-​T = UI.tab("Heroes")
+T = UI.tab("Heroes")
 T:section("Team")
 T:toggle("Auto best team", "BestTeam", save)
 T:choice("Team style", "TeamMode", {"Meta (2 front, healer, damage)", "Strongest now"}, save)
@@ -3139,7 +3139,7 @@ T:toggle("Auto apply duplicates", "Dupes", save)
 T:toggle("Auto bond focus", "Bond", save, "Focuses bond xp on the team member with the lowest bond.")
 T:toggle("Auto skill points", "Skill", save)
 T:choice("Skill path", "SkillPath", {"Branch 1 first", "Balanced"}, save)
-​T = UI.tab("Gear")
+T = UI.tab("Gear")
 T:section("Equip + upgrade")
 T:toggle("Auto equip best gear", "EquipGear", save, "Best two pieces on your four fielded heroes only.")
 T:toggle("Auto upgrade worn gear", "UpgradeGear", save)
@@ -3154,7 +3154,7 @@ T:section("Crests")
 T:toggle("Auto roll crests", "Crests", save, "The game's auto roll on each team member until the rarity you pick.")
 T:slider("Target crest rarity", "CrestRarity", 1, 6, 1, save)
 T:slider("Keep crest tokens", "CrestKeep", 0, 10000, 10, save)
-​T = UI.tab("Pets")
+T = UI.tab("Pets")
 T:section("Eggs")
 T:toggle("Auto hatch eggs", "Hatch", save)
 T:slider("Hatch per go", "HatchBatch", 1, 50, 1, save)
@@ -3171,7 +3171,7 @@ T:choice("Meal", "Meal", mealOptions(), save)
 T:toggle("Auto cook", "Cook", save)
 T:slider("Keep cooked", "MealKeep", 1, 20, 1, save)
 T:toggle("Auto eat", "Eat", save, "Eats when no meal buff is running.")
-​T = UI.tab("Guild")
+T = UI.tab("Guild")
 T:section("Guild")
 T:toggle("Auto join a guild", "JoinGuild", save, "Joins your preferred guild, or the first open one.")
 T:input("Preferred guild ID", "guild id + Enter", function(t, enter) if enter then S.GuildId = t save() end end)
@@ -3185,7 +3185,7 @@ T:section("Tavern")
 T:toggle("Auto tavern quests", "Tavern", save, "Sends eligible parties and collects them when they're back.")
 T:slider("Longest quest (hours)", "TavernMax", 1, 48, 1, save)
 T:toggle("Keep my team home", "ProtectTeam", save)
-​T = UI.tab("Rewards")
+T = UI.tab("Rewards")
 T:section("Claims")
 T:toggle("Auto claim rewards", "Claims", save, "Daily, missions, milestones, index, offline, bonus and group rewards.")
 T:toggle("Auto open loot bags", "LootBags", save)
@@ -3197,7 +3197,7 @@ T:toggle("Auto arena shop", "ArenaShop", save)
 T:input("Arena shop items", S.ArenaShopItems, function(t, enter) if enter then S.ArenaShopItems = t save() end end)
 T:section("Session")
 local sesLabel = T:label("…")
-​T = UI.tab("Extras")
+T = UI.tab("Extras")
 T:section("General")
 -- hzayday auto reconnect v1
 do
@@ -3217,8 +3217,8 @@ DisconnectNoResponse=true,DisconnectTransportIoInternetError=true}
 local codes = {}
 pcall(function() for _,e in ipairs(Enum.ConnectionError:GetEnumItems()) do if names[e.Name] then codes[e.Value]=true end end end)
 function R.supported(code)
-if typeof(code)"EnumItem" then return names[code.Name]true end
-return codes[tonumber(code)]true
+if typeof(code) == "EnumItem" then return names[code.Name] == true end
+return codes[tonumber(code)] == true
 end
 local function say(msg)
 R.status=msg
@@ -3230,12 +3230,12 @@ end
 function R.stop()
 R.alive=false R.pending=false
 for _,c in ipairs(R.links) do c:Disconnect() end table.clear(R.links)
-if not ctx.isolated and G.hzaydayAutoReconnectR then G.hzaydayAutoReconnect=nil end
+if not ctx.isolated and G.hzaydayAutoReconnect then G.hzaydayAutoReconnect=nil end
 end
 if not ctx.isolated then G.hzaydayAutoReconnect=R end
 pcall(function() local t=HS:JSONDecode(readfile(cfg)) if type(t.enabled)"boolean" then R.enabled=t.enabled end end)
 function R.setEnabled(v)
-R.enabled=vtrue R.pending=false R.attempts=0 R.exhausted=false
+R.enabled = v == true R.pending=false R.attempts=0 R.exhausted=false
 if not ctx.isolated then
 local ok=pcall(function() writefile(cfg,HS:JSONEncode({enabled=R.enabled})) end)
 if not ok then say("Setting applies this session; the executor could not save it.") end
@@ -3287,19 +3287,19 @@ ctx.addToggle(R.enabled,R.setEnabled)
 connect(ctx.gui.AncestryChanged,function() if not ctx.gui.Parent then R.stop() end end)
 if not ctx.manual then
 pcall(function() connect(TP.TeleportInitFailed,function(p)
-if pplayer and R.pending then R.transferring=false end
+if p == player and R.pending then R.transferring=false end
 end) end)
 pcall(function() connect(player.OnTeleport,function(state)
-if R.pending and (stateEnum.TeleportState.Started or stateEnum.TeleportState.InProgress) then
+if R.pending and (state == Enum.TeleportState.Started or state == Enum.TeleportState.InProgress) then
 R.transferring=true R.transferAt=clock()
-elseif stateEnum.TeleportState.Failed then R.transferring=false end
+elseif state == Enum.TeleportState.Failed then R.transferring=false end
 end) end)
 -- Rejoin the experience entry place, not a reserved run instance. Public game metadata only.
 task.spawn(function()
 local ok,t=pcall(function() return HS:JSONDecode(game:HttpGet("https://games.roblox.com/v1/games?universeIds="..game.GameId)) end)
-if ok and t.data and t.data[1] and t.data[1].idgame.GameId then
+if ok and t.data and t.data[1] and t.data[1].id == game.GameId then
 local root=t.data[1].rootPlace
-if root and type(root.id)"number" then R.placeId=root.id end
+if root and type(root.id) == "number" then R.placeId=root.id end
 end
 end)
 task.spawn(function() while R.alive do pcall(R.tick) task.wait(1) end end)
@@ -3307,7 +3307,7 @@ end
 return R
 end)({gui=Gui,notice=function(msg) notify("Auto Reconnect", msg, C.clay) end,addToggle=function(enabled,changed) S.X_AutoReconnect=enabled T:toggle("Auto reconnect\u{200B}\u{200B}","X_AutoReconnect",function() changed(S.X_AutoReconnect) end,"Retries five times after a connection loss or timeout, with increasing delays. May return to the lobby. Needs Roblox and the executor to stay running. Use Reload after teleports to restart the hub.") end})
 end
-​T:toggle("Live panel", "Panel", save, "Small draggable panel: mode, power, wave, gems, spending, egg and claim counts.")
+T:toggle("Live panel", "Panel", save, "Small draggable panel: mode, power, wave, gems, spending, egg and claim counts.")
 T:toggle("Anti-AFK", "AntiAFK", save, "Stops Roblox kicking you for idling.")
 T:toggle("Notifications", "Notify", save)
 T:toggle("Reload the hub after teleports", "ReloadTP", function() save() if S.ReloadTP and H.queueReload then H.queueReload() elseif clear_teleport_queue then pcall(clear_teleport_queue) H.queued = false end end)
@@ -3327,7 +3327,7 @@ T:button("Copy this server's ID", function() if setclipboard then setclipboard(g
 T:button("Unload", function() H.Unload() end, "Stops everything and removes the menu")
 T:section("Changelog")
 T:label((function() local t = {} for _, e in ipairs(CHANGELOG) do t[#t + 1] = "<b>" .. e[1] .. "</b>  " .. e[2] end return #t > 0 and table.concat(t, string.char(10)) or "First version." end)())
-​----------------------------------------------------------------- extras backend
+----------------------------------------------------------------- extras backend
 conn(LP.Idled, function()
 if not S.AntiAFK then return end
 fire("Afk")
@@ -3371,7 +3371,7 @@ local pick = mode == "small" and picks[1] or picks[math.random(#picks)]
 notify("Server", mode == "full" and "Joining a server with very limited spots…" or mode == "small" and "Joining a small server…" or "Joining another server…")
 if not pcall(TPS.TeleportToPlaceInstance, TPS, game.PlaceId, pick.id, LP) then notify("Server", "Couldn't join that server, try again.") end
 end
-​----------------------------------------------------------------- live panel
+----------------------------------------------------------------- live panel
 local panel = inst("Frame", {Size = UDim2.fromOffset(0, 0), AutomaticSize = Enum.AutomaticSize.XY, Position = UDim2.new(0, 16, 0.5, -60), BackgroundColor3 = C.bg, BackgroundTransparency = 0.15, BorderSizePixel = 0, Active = true}, Gui)
 inst("UICorner", {CornerRadius = UDim.new(0, 12)}, panel)
 local panelStroke = inst("UIStroke", {Color = Color3.new(1, 1, 1), Thickness = 1.6, Transparency = 0.1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, panel)
@@ -3408,10 +3408,10 @@ string.format("Spent %s · summons %d · revives %d", fmt(SES.spent), SES.summon
 string.format("Eggs %d · bags %d · free summon %s", tonumber(D.petEggs) or 0, (tonumber(D.lootBags) or 0) + (tonumber(D.wbBags) or 0), free > 0 and "ready" or "used"),
 }
 if os.clock() < SES.restUntil then lines[#lines + 1] = "Resting " .. math.ceil(SES.restUntil - os.clock()) .. "s after losses" end
-for i = 1, math.min(3, #SES.log) do lines[#lines + 1] = "<font transparency="0.35">" .. SES.log[i] .. "</font>" end
+for i = 1, math.min(3, #SES.log) do lines[#lines + 1] = '<font transparency="0.35">' .. SES.log[i] .. "</font>" end
 panel.Visible = S.Panel
 panel.BackgroundColor3, pl.TextColor3 = C.bg, C.text
-pl.Text = string.format("<b><font color="%s">HZAYDAY HUB</font></b>%s\n", hex, H.paused and "  · <b>paused</b>" or "") .. table.concat(lines, "\n")
+pl.Text = string.format('<b><font color="%s">HZAYDAY HUB</font></b>%s\n', hex, H.paused and "  · <b>paused</b>" or "") .. table.concat(lines, "\n")
 luckLabel(string.format("Free summon: %s · this session: %d summons, %s gems spent", free > 0 and "ready" or "used", SES.summons, fmt(SES.spent)))
 local q = {} for n, v in pairs(B.last) do q[#q + 1] = "<b>" .. n .. "</b>  " .. tostring(v) end
 sesLabel((#SES.log > 0 and table.concat(SES.log, "\n") or "Nothing done yet.") .. (#q > 0 and ("\n\n" .. table.concat(q, "\n")) or ""))
@@ -3419,7 +3419,7 @@ end)
 task.wait(1)
 end
 end)
-​function H.Unload()
+function H.Unload()
 H.alive = false
 if H.queued and clear_teleport_queue then pcall(clear_teleport_queue) end
 set3d(true)
