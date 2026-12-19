@@ -166,6 +166,44 @@ while not res do if os.clock() - t0 > 10 then return nil end task.wait() end
 if not res[1] then return nil end
 return table.unpack(res, 2, res.n)
 end
+local function LoadGithubLogosToWorkspace()
+	local folder = "hzayday/anime_logos"
+	if makefolder and isfolder then
+		if not isfolder("hzayday") then pcall(makefolder, "hzayday") end
+		if not isfolder(folder) then pcall(makefolder, folder) end
+	end
+
+	local rawUrls = {
+		"https://raw.githubusercontent.com/vuh60670-sudo/Anime-1/main/Screenshot_20261219-104051.jpg",
+		"https://raw.githubusercontent.com/vuh60670-sudo/Anime2/main/Screenshot_20261219-104106.jpg",
+		"https://raw.githubusercontent.com/vuh60670-sudo/Anime-3/main/Screenshot_20261219-104117.jpg",
+		"https://raw.githubusercontent.com/vuh60670-sudo/Anime-4/main/Screenshot_20261219-104202.jpg",
+		"https://raw.githubusercontent.com/vuh60670-sudo/Anime-5/main/Screenshot_20261219-104302.jpg",
+	}
+
+	local customAssets = {}
+	local getAsset = getcustomasset or getsynasset
+
+	for i, url in ipairs(rawUrls) do
+		local filePath = string.format("%s/anime_%d.jpg", folder, i)
+
+		if writefile and isfile and not isfile(filePath) then
+			local ok, body = pcall(game.HttpGet, game, url)
+			if ok and type(body) == "string" and #body > 100 then
+				pcall(writefile, filePath, body)
+			end
+		end
+
+		if getAsset and isfile and isfile(filePath) then
+			local okAsset, assetId = pcall(getAsset, filePath)
+			if okAsset and assetId then
+				table.insert(customAssets, assetId)
+			end
+		end
+	end
+
+	return customAssets
+end
 local HzaydayLib = (function()
 	local Players: Players = game:GetService("Players")
 	local TweenService: TweenService = game:GetService("TweenService")
@@ -446,31 +484,28 @@ local HzaydayLib = (function()
 		end
 	end
 	CarUtility.Load = function(Window: { [string]: any })
-		local Model = Instance.new("Model")
-		local Assets = HzaydaySettings.CustomAssets
-		local left = #Assets
-		local start = os.clock()
-		for _, AssetId in ipairs(Assets) do
-			task.spawn(function()
-				CarUtility.Build(Model, AssetId)
-				left -= 1
-			end)
-		end
-		while left > 0 and os.clock() - start < 5 do
-			task.wait(0.1)
-		end
-		if #Model:GetChildren() == 0 then return end
-		Model.Parent = Window.Viewport
-		local cf, size = Model:GetBoundingBox()
-		local front = size.X > size.Z and cf.XVector or cf.ZVector
-		Window.Car = {
-			Model = Model,
-			Center = cf.Position,
-			Length = math.max(size.X, size.Z, 0.1),
-			Front = front * HzaydaySettings.FrontSign,
-			Up = cf.YVector,
-			Side = front:Cross(cf.YVector) * HzaydaySettings.SideSign * HzaydaySettings.FrontSign,
-		}
+		local Logos = LoadGithubLogosToWorkspace()
+		if #Logos == 0 then return end
+
+		Window.AnimeLogos = Logos
+		Window.Car = { Loaded = true }
+		Window.AnimeImage.Image = Logos[1]
+
+		task.spawn(function()
+			local idx = 1
+			while Window.Gui and Window.Gui.Parent do
+				task.wait(4)
+				if not Window.Lite and Window.Open ~= false and #Window.AnimeLogos > 1 then
+					idx = (idx % #Window.AnimeLogos) + 1
+					InstanceUtility.Tween(Window.AnimeImage, 0.45, { ImageTransparency = 1 })
+					task.wait(0.45)
+					if Window.AnimeImage and Window.AnimeImage.Parent then
+						Window.AnimeImage.Image = Window.AnimeLogos[idx]
+						InstanceUtility.Tween(Window.AnimeImage, 0.45, { ImageTransparency = 0 })
+					end
+				end
+			end
+		end)
 	end
 	CameraUtility.Copy = function(Pose: { [string]: number })
 		local out = {}
@@ -490,35 +525,16 @@ local HzaydayLib = (function()
 		return math.abs(Pose.Yaw - Goal.Yaw) / 60 + math.abs(Pose.Pitch - Goal.Pitch) / 40 + math.abs(Pose.Distance - Goal.Distance)
 	end
 	CameraUtility.Step = function(Window: { [string]: any }, dt: number)
-		local Car = Window.Car
-		if not Car then return end
-		local Pose = Window.Pose
-		local Goal = Window.Goal
-		local moving = #Window.Queue > 0
-		for Name, Value in pairs(Goal) do
-			moving = moving or math.abs(Pose[Name] - Value) > 0.01
-		end
+		if not Window.Car then return end
 		Window.Viewport.Visible = not Window.Lite and Window.Open ~= false and not Window.Sliding
 		if Window.Lite then return end
-		if not moving and Window.Settled == Goal then return end
-		Window.Settled = if moving then nil else Goal
-		Window.Speed = math.min(7, Window.Speed + dt * 9)
-		local k = 1 - math.exp(-dt * Window.Speed)
-		for Name, Value in pairs(Goal) do
-			Pose[Name] = Pose[Name] + (Value - Pose[Name]) * k
+
+		local targetX = (Window.Current == "About") and 0.27 or 0.73
+		local curX = Window.AnimeImage.Position.X.Scale
+		if math.abs(curX - targetX) > 0.002 then
+			local k = 1 - math.exp(-dt * 6)
+			Window.AnimeImage.Position = UDim2.new(curX + (targetX - curX) * k, 0, 0.54, 0)
 		end
-		if #Window.Queue > 0 and CameraUtility.GetGap(Window) < 0.12 then
-			Window.Goal = table.remove(Window.Queue, 1)
-			Window.Speed = 1.5
-		end
-		local yaw = math.rad(Pose.Yaw)
-		local pitch = math.rad(Pose.Pitch)
-		local dir = Car.Front * math.sin(yaw) * math.cos(pitch) + Car.Side * math.cos(yaw) * math.cos(pitch) + Car.Up * math.sin(pitch)
-		local target = Car.Center + Car.Up * Pose.Lift * Car.Length
-		local up = Pose.Pitch > 75 and Car.Front or Car.Up
-		Window.Camera.FieldOfView = Pose.Fov
-		Window.Camera.CFrame = CFrame.lookAt(target + dir * Pose.Distance * Car.Length, target, up)
-		Window.Viewport.Position = UDim2.fromOffset(Pose.Shift, 0)
 	end
 	PageUtility.GetSlot = function(Name: string)
 		if Name == "Home" then return 0 end
@@ -1916,17 +1932,27 @@ local HzaydayLib = (function()
 			ZIndex = 2,
 		}, Main)
 		InstanceUtility.Create("UIScale", { Scale = 3.2 }, Window.Ghost)
-		Window.Viewport = InstanceUtility.Create("ViewportFrame", {
+
+		Window.Viewport = InstanceUtility.Create("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.fromScale(1, 1),
-			Ambient = Color3.new(1, 1, 1),
-			LightColor = Color3.fromRGB(220, 220, 220),
-			LightDirection = Vector3.new(-1, -1, -1),
 			ZIndex = 3,
 		}, Main)
-		InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 56) }, Window.Viewport)
-		Window.Camera = InstanceUtility.Create("Camera", { FieldOfView = 17 }, Window.Viewport)
-		Window.Viewport.CurrentCamera = Window.Camera
+
+		Window.AnimeImage = InstanceUtility.Create("ImageLabel", {
+			Name = "AnimeLogoDisplay",
+			BackgroundColor3 = HzaydaySettings.Surface,
+			BackgroundTransparency = 0.2,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.73, 0, 0.54, 0),
+			Size = UDim2.fromOffset(420, 420),
+			ScaleType = Enum.ScaleType.Fit,
+			ImageTransparency = 1,
+			ZIndex = 3,
+		}, Window.Viewport)
+		InstanceUtility.Create("UICorner", { CornerRadius = UDim.new(0, 26) }, Window.AnimeImage)
+		InstanceUtility.AddRGBBorder(Window.AnimeImage, 1.8, 0.15)
+
 		Window.Dim = InstanceUtility.Create("Frame", {
 			Size = UDim2.fromScale(1, 1),
 			BackgroundColor3 = Color3.fromRGB(4, 4, 5),
@@ -2046,8 +2072,9 @@ local HzaydayLib = (function()
 	IntroUtility.Prepare = function(Window: { [string]: any })
 		Window.Pose = CameraUtility.Copy(HzaydaySettings.Poses.Intro)
 		Window.Goal = HzaydaySettings.Poses.Intro
-		Window.Viewport.Ambient = Color3.new(0, 0, 0)
-		Window.Viewport.ImageTransparency = 1
+		if Window.AnimeImage then
+			Window.AnimeImage.ImageTransparency = 1
+		end
 		Window.Main.BackgroundColor3 = Color3.new(0, 0, 0)
 		Window.Layout.Position = UDim2.fromScale(0, 1)
 		Window.Main.Top.Position = UDim2.fromOffset(0, -120)
@@ -2093,16 +2120,12 @@ local HzaydayLib = (function()
 			return
 		end
 		local Covers = { IntroUtility.AddCover(Window, 1), IntroUtility.AddCover(Window, -1) }
-		Window.Viewport.ImageTransparency = 0
 		task.wait(HzaydaySettings.IntroWipe + HzaydaySettings.IntroHold)
 		for _, Cover in ipairs(Covers) do
 			Cover:Destroy()
 		end
-		CameraUtility.Go(Window, { HzaydaySettings.Poses.IntroNear })
-		InstanceUtility.Tween(Window.Viewport, HzaydaySettings.IntroReveal, { Ambient = Color3.new(1, 1, 1) })
+		InstanceUtility.Tween(Window.AnimeImage, HzaydaySettings.IntroReveal, { ImageTransparency = 0 })
 		task.wait(HzaydaySettings.IntroReveal * 0.7)
-		CameraUtility.Go(Window, { HzaydaySettings.Poses.Home })
-		task.wait(0.55)
 		IntroUtility.Finish(Window)
 	end
 	Hzayday.CreateWindow = function(Config: { [string]: any })
